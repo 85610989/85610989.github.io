@@ -239,9 +239,11 @@ h2.sec small{font-size:12px;color:var(--ink3);font-weight:400}
 <ul>
 <li><code>/list/</code>　商品列表第 1 页，每页 20 件，共 13 页</li>
 <li><code>/list/2/</code> ~ <code>/list/13/</code>　第 N 页列表（页码写在路径里）</li>
-<li><code>/list/c/类目名/</code>　按类目筛选第 1 页；翻页写作 <code>/list/c/类目名/2/</code></li>
+<li><code>/list/c/类目英文名/</code>　按类目筛选第 1 页，翻页写作 <code>/list/c/digital/2/</code></li>
 <li><code>/item/商品编号/</code>　商品详情，含参数表与最新 5 条评价</li>
 </ul>
+<p>八个类目的英文名（页面上显示的类目仍是中文，只有地址用英文）：</p>
+<ul><li><code>digital</code>　手机数码</li><li><code>appliance</code>　家用电器</li><li><code>fashion</code>　服饰鞋包</li><li><code>food</code>　食品生鲜</li><li><code>beauty</code>　美妆个护</li><li><code>books</code>　图书文具</li><li><code>sports</code>　运动户外</li><li><code>home</code>　家居家装</li></ul>
 <p>访问约束：本站为静态托管，页面由 CDN 直接返回，服务端不校验 User-Agent、也不做请求限速。
 但真实电商站点普遍会校验 UA、限制频率，采集时仍应设置正常的 User-Agent 并在翻页之间加入间隔；
 若想练习"被 403 / 429 拦住后如何处理"，可运行配套的 <code>server.py</code> 本地版。</p>
