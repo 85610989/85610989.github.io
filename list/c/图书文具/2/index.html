@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图书文具 - 云集优品</title><style>
+:root{
+  --red:#E1251B; --red-dk:#B01510; --red-lt:#FFF3F1; --red-line:#FBD9D5;
+  --gold:#FF8A00; --ink:#191919; --ink2:#4D4D4D; --ink3:#8C8C8C;
+  --line:#ECECEC; --line2:#F4F4F4; --bg:#F3F3F3; --card:#fff;
+  --r:8px; --r-lg:12px;
+  --max:1200px;
+  --t:180ms cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-feature-settings:"tnum" 1}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---------- 顶部 ---------- */
+.util{background:#2A2A2A;color:#B9B9B9;font-size:12px}
+.util-in{max-width:var(--max);margin:0 auto;padding:6px 20px;display:flex;
+  justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.util-in b{color:#fff;font-weight:500}
+.util-in a{color:#DADADA}
+.util-in a:hover{color:#fff}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--red) 42%,var(--gold) 68%,transparent 100%)}
+.top-in{max-width:var(--max);margin:0 auto;padding:16px 20px;display:flex;
+  align-items:center;gap:28px}
+.logo{display:flex;align-items:baseline;gap:10px;flex:none}
+.logo b{font-size:23px;font-weight:800;letter-spacing:.5px;color:var(--red)}
+.logo span{font-size:11px;color:var(--ink3);letter-spacing:.4px;
+  border-left:1px solid var(--line);padding-left:10px;line-height:1.2}
+.search{flex:1;max-width:520px;display:flex;align-items:center;height:38px;
+  border:2px solid var(--red);border-radius:19px;overflow:hidden;background:#fff}
+.search-ph{flex:1;padding:0 18px;color:#B5B5B5;font-size:13px}
+.search-btn{padding:0 22px;height:100%;display:flex;align-items:center;
+  background:var(--red);color:#fff;font-size:13px;font-weight:600;letter-spacing:1px}
+.nav{display:flex;gap:22px;font-size:14px;color:var(--ink2);margin-left:auto;flex:none}
+.nav a{padding:4px 0;border-bottom:2px solid transparent;transition:color var(--t),border-color var(--t)}
+.nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+.nav a.on{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+
+/* ---------- 容器 ---------- */
+.crumb{max-width:var(--max);margin:16px auto 0;padding:0 20px;font-size:12px;color:var(--ink3)}
+.crumb a:hover{color:var(--red)}
+.crumb em{font-style:normal;color:var(--ink2)}
+.wrap{max-width:var(--max);margin:0 auto;padding:14px 20px 48px}
+
+/* ---------- 首页横幅 ---------- */
+.hero{position:relative;overflow:hidden;border-radius:var(--r-lg);margin-bottom:20px;
+  background:radial-gradient(120% 160% at 12% 0%,#FF4B3E 0%,#E1251B 45%,#A8120E 100%);
+  color:#fff;padding:38px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:320px;height:320px;
+  border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;right:110px;bottom:-110px;width:220px;height:220px;
+  border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-txt{position:relative;z-index:1}
+.hero-kicker{display:inline-block;font-size:12px;letter-spacing:2px;
+  background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:38px;line-height:1.15;font-weight:800;letter-spacing:-.5px}
+.hero h1 i{font-style:normal;color:#FFD84D}
+.hero p{margin:0;font-size:14px;color:rgba(255,255,255,.86);max-width:44ch}
+.hero-cta{position:relative;z-index:1;flex:none;background:#fff;color:var(--red);
+  font-weight:700;font-size:15px;padding:13px 30px;border-radius:999px;
+  transition:transform var(--t),box-shadow var(--t);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+
+/* ---------- 类目入口 ---------- */
+.cat-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:24px}
+.cat-tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 8px;text-align:center;transition:border-color var(--t),transform var(--t),box-shadow var(--t)}
+.cat-tile:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.cat-tile i{display:block;width:34px;height:34px;margin:0 auto 8px;border-radius:10px;
+  font-style:normal;font-size:15px;font-weight:700;color:#fff;line-height:34px}
+.cat-tile span{font-size:12.5px;color:var(--ink2)}
+.cat-tile:hover span{color:var(--red)}
+
+/* ---------- 筛选条 ---------- */
+.cat-bar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 16px;margin-bottom:14px;font-size:13px;display:flex;flex-wrap:wrap;
+  align-items:center;gap:8px}
+.cat-bar b{color:var(--ink3);font-weight:400;margin-right:4px;flex:none}
+.cat-bar a{padding:4px 13px;border-radius:999px;color:var(--ink2);border:1px solid transparent;
+  transition:all var(--t);white-space:nowrap;flex:none}
+.cat-bar a:hover{color:var(--red);background:var(--red-lt)}
+.cat-bar a.on{background:var(--red);color:#fff;font-weight:600;border-color:var(--red)}
+
+/* ---------- 结果信息 ---------- */
+.page-info{font-size:12.5px;color:var(--ink3);margin:0 0 12px;display:flex;
+  align-items:center;gap:8px}
+.page-info::before{content:"";width:3px;height:13px;background:var(--red);border-radius:2px;flex:none}
+
+/* ---------- 商品网格 ---------- */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.goods-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:0 0 12px;display:flex;flex-direction:column;overflow:hidden;min-width:0;
+  transition:border-color var(--t),box-shadow var(--t),transform var(--t)}
+.goods-card:hover{border-color:var(--red-line);box-shadow:0 8px 24px rgba(225,37,27,.11);
+  transform:translateY(-3px)}
+.goods-thumb{position:relative;aspect-ratio:4/3;display:flex;align-items:center;
+  justify-content:center;overflow:hidden}
+.goods-thumb::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.22),transparent 55%)}
+.goods-thumb span{font-size:34px;font-weight:800;color:rgba(255,255,255,.92);
+  letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.14)}
+.goods-name{font-size:13px;line-height:1.5;height:39px;overflow:hidden;margin:11px 12px 8px;
+  font-weight:400;color:var(--ink)}
+.goods-name a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.goods-card:hover .goods-name{color:var(--red)}
+.price-line{margin:0 12px 7px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+/* 价格原样输出，不加货币符号——站点数据本身有五种写法，样式不能替它统一 */
+.price-text{color:var(--red);font-size:19px;font-weight:800;letter-spacing:-.3px;line-height:1.2;
+  word-break:break-all}
+.orig-text{color:#B0B0B0;font-size:12px;text-decoration:line-through}
+.meta{font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;
+  gap:8px;margin:2px 12px 0;min-height:18px;min-width:0}
+.meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.meta .p-sales{color:var(--ink2)}
+.meta .p-rating{color:var(--gold);font-weight:600}
+.meta .p-cat,.meta .p-date{font-size:11px;color:#A8A8A8}
+.tagline{margin:8px 12px 0;display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-block;border:1px solid var(--red-line);color:var(--red);
+  background:var(--red-lt);font-size:11px;padding:1px 6px;border-radius:4px;line-height:1.5}
+
+/* ---------- 分页 ---------- */
+.pager{margin:28px 0 4px;display:flex;justify-content:center;align-items:center;
+  gap:6px;font-size:13px;flex-wrap:wrap}
+.pager a,.pager span{display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:34px;padding:0 11px;border:1px solid var(--line);background:var(--card);
+  border-radius:6px;color:var(--ink2);transition:all var(--t)}
+.pager a:hover{border-color:var(--red);color:var(--red)}
+.pager span.cur{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.pager a.next{margin-left:6px;background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.pager a.next:hover{background:var(--red-dk);border-color:var(--red-dk);color:#fff}
+
+/* ---------- 详情 ---------- */
+.detail{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:26px 28px 30px}
+.d-main{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+.d-info{display:flex;flex-direction:column;min-width:0;gap:0}
+.d-gallery .goods-thumb{aspect-ratio:1/1;border-radius:var(--r);max-height:400px}
+.d-gallery .goods-thumb span{font-size:64px}
+.d-gallery-note{margin-top:10px;font-size:11.5px;color:#B0B0B0;text-align:center}
+.item-title{font-size:20px;line-height:1.55;margin:0 0 16px;font-weight:600;letter-spacing:-.2px}
+.d-price{background:linear-gradient(180deg,#FFF6F4,#FFF0ED);border:1px solid var(--red-line);
+  border-radius:var(--r);padding:16px 18px;margin-bottom:18px}
+.d-price .price-text{font-size:34px;display:inline-block}
+.d-price .orig-text{margin-left:10px;font-size:13px}
+.d-price-label{font-size:12px;color:var(--ink3);margin-bottom:2px}
+.d-row{font-size:13px;color:var(--ink2);margin:6px 0;display:flex;flex-wrap:wrap;
+  align-items:center;gap:4px 6px}
+.d-row b{color:var(--ink3);font-weight:400;display:inline-block;min-width:64px;flex:none}
+.d-row .p-sales,.d-row .p-comments{font-weight:600;color:var(--ink)}
+.d-row .p-rating{color:var(--gold);font-weight:700}
+.d-row-sep{width:1px;height:12px;background:var(--line);margin:0 6px}
+table.spec{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;margin:24px 0 0;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table.spec th,table.spec td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:none}
+table.spec th{background:var(--line2);color:var(--ink3);font-weight:400;width:104px}
+table.spec td{color:var(--ink2)}
+table.spec th+td{border-right:1px solid var(--line)}
+h2.sec{font-size:15px;margin:30px 0 12px;padding-left:11px;border-left:3px solid var(--red);
+  font-weight:700;display:flex;align-items:center;gap:8px}
+h2.sec small{font-size:12px;color:var(--ink3);font-weight:400}
+.review-list{list-style:none;padding:0;margin:0}
+.review-list li{border-bottom:1px solid var(--line2);padding:14px 0}
+.review-list li:last-child{border-bottom:none}
+.r-head{color:var(--ink3);font-size:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.r-user{color:var(--ink2);font-weight:500}
+.r-score{color:#fff;background:var(--gold);font-size:11px;font-weight:700;
+  padding:1px 7px;border-radius:4px;line-height:1.6}
+.r-text{margin:7px 0 0;color:var(--ink);font-size:13.5px;line-height:1.75}
+.shop-box{background:var(--line2);border-radius:var(--r);padding:14px 18px;font-size:13px;
+  color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px}
+.shop-box b{color:var(--ink3);font-weight:400}
+.s-shop{font-weight:600;color:var(--ink)}
+
+/* ---------- 页脚 ---------- */
+.foot{max-width:var(--max);margin:0 auto;padding:28px 20px 40px;color:#A8A8A8;font-size:12px;
+  text-align:center;line-height:1.9}
+.foot::before{content:"";display:block;height:1px;background:var(--line);margin-bottom:20px}
+
+/* ---------- 提示页 ---------- */
+.notice{max-width:720px;margin:72px auto;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:34px 38px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.notice h1{font-size:19px;margin:0 0 14px;color:var(--red);font-weight:700}
+.notice p{margin:0 0 10px;color:var(--ink2);font-size:13.5px;line-height:1.8}
+.notice ul{margin:0 0 12px;padding-left:20px;color:var(--ink2);font-size:13.5px;line-height:2}
+.notice code{background:var(--line2);padding:2px 6px;border-radius:4px;font-size:12.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--red-dk)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .cat-tiles{grid-template-columns:repeat(4,1fr)}
+  .d-main{grid-template-columns:320px 1fr;gap:24px}
+  .hero h1{font-size:32px}
+}
+@media (max-width:820px){
+  .top-in{flex-wrap:wrap;gap:12px;padding:13px 16px}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .nav{margin-left:auto;gap:16px;font-size:13px}
+  .grid,.grid-4{grid-template-columns:repeat(3,1fr)}
+  .d-main{grid-template-columns:1fr}
+  .d-gallery{max-width:360px}
+  .wrap,.crumb,.util-in,.foot{padding-left:14px;padding-right:14px}
+  .hero{padding:28px 24px;flex-direction:column;align-items:flex-start}
+  .hero h1{font-size:27px}
+  .detail{padding:18px 16px 22px}
+  table.spec th{width:80px;padding:9px 10px}
+  table.spec td{padding:9px 10px}
+}
+@media (max-width:560px){
+  html,body{overflow-x:hidden}
+  .util-in{padding:6px 12px;font-size:11px;justify-content:center;text-align:center}
+  .util-in span:first-child{display:none}
+  .top-in{padding:12px 14px;gap:10px}
+  .logo b{font-size:20px}
+  .logo span{font-size:10px;padding-left:8px}
+  .nav{gap:14px;font-size:12.5px}
+  .grid,.grid-4{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cat-tiles{grid-template-columns:repeat(4,1fr);gap:8px}
+  .cat-tile{padding:10px 4px}
+  .goods-name{font-size:12.5px;margin:9px 10px 6px}
+  .price-line,.meta,.tagline{margin-left:10px;margin-right:10px}
+  .price-text{font-size:18px}
+  .hero h1{font-size:23px}
+  .d-price .price-text{font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style></head><body><div class="util"><div class="util-in"><span>教学演示站点　商品与评价均为虚构数据，不涉及真实交易</span><span><a href="/about/">站点说明</a>　<a href="/robots.txt">robots.txt</a></span></div></div><header class="top"><div class="top-in"><a class="logo" href="/"><b>云集优品</b><span>YUNJI MALL</span></a><div class="search" aria-hidden="true"><span class="search-ph">搜索商品（本站未开放检索）</span><span class="search-btn">搜索</span></div><nav class="nav"><a href="/">首页</a><a href="/list/" class="on">全部商品</a><a href="/about/">站点说明</a></nav></div></header><div class="crumb"><a href="/">首页</a> / <em>图书文具</em></div><div class="wrap"><div class="cat-bar"><b>商品分类</b><a href="/list/">全部</a><a href="/list/c/%E6%89%8B%E6%9C%BA%E6%95%B0%E7%A0%81/">手机数码</a><a href="/list/c/%E5%AE%B6%E7%94%A8%E7%94%B5%E5%99%A8/">家用电器</a><a href="/list/c/%E6%9C%8D%E9%A5%B0%E9%9E%8B%E5%8C%85/">服饰鞋包</a><a href="/list/c/%E9%A3%9F%E5%93%81%E7%94%9F%E9%B2%9C/">食品生鲜</a><a href="/list/c/%E7%BE%8E%E5%A6%86%E4%B8%AA%E6%8A%A4/">美妆个护</a><a href="/list/c/%E5%9B%BE%E4%B9%A6%E6%96%87%E5%85%B7/" class="on">图书文具</a><a href="/list/c/%E8%BF%90%E5%8A%A8%E6%88%B7%E5%A4%96/">运动户外</a><a href="/list/c/%E5%AE%B6%E5%B1%85%E5%AE%B6%E8%A3%85/">家居家装</a></div><div class="page-info">共 31 件商品，分 2 页显示，当前第 2 页</div><div class="grid"><div class="goods-card" data-id="SP100171">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>商</span></div>
+<h3 class="goods-name"><a href="/item/SP100171/">商务印书馆 经济学读物 修订版 经典黑</a></h3>
+<div class="price-line"><span class="price-text">263.29</span><span class="orig-text"></span></div>
+<div class="meta"><span class="p-sales">销量 3.3万+</span><span class="p-rating">评分 4.9</span></div>
+<div class="meta"><span class="p-shop">图书专营店</span><span class="p-ship">山东-青岛</span></div>
+<div class="meta"><span class="p-cat">文具图书</span><span class="p-date">2024年8月22日</span></div>
+<div class="tagline"><span class="tag">正品保障</span><span class="tag">包邮</span><span class="tag">赠运费险</span></div>
+</div><div class="goods-card" data-id="SP100172">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>机</span></div>
+<h3 class="goods-name"><a href="/item/SP100172/">机械工业 绘图铅笔套装 平装版 经典黑</a></h3>
+<div class="price-line"><span class="price-text">77.97</span><span class="orig-text">¥100.73</span></div>
+<div class="meta"><span class="p-sales">销量 1051</span><span class="p-rating">评分 4.0</span></div>
+<div class="meta"><span class="p-shop">出版社旗舰店</span><span class="p-ship">江苏省苏州市</span></div>
+<div class="meta"><span class="p-cat">图书</span><span class="p-date">2024-05-29</span></div>
+<div class="tagline"><span class="tag">包邮</span><span class="tag">以旧换新</span><span class="tag">次日达</span></div>
+</div><div class="goods-card" data-id="SP100173">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>人</span></div>
+<h3 class="goods-name"><a href="/item/SP100173/">人民文学出版社 文件收纳盒 全2册 混色</a></h3>
+<div class="price-line"><span class="price-text">162.95</span><span class="orig-text">¥228.08</span></div>
+<div class="meta"><span class="p-sales">销量 2462</span><span class="p-rating">评分 4.8</span></div>
+<div class="meta"><span class="p-shop">出版社旗舰店</span><span class="p-ship">山东-青岛</span></div>
+<div class="meta"><span class="p-cat">图书</span><span class="p-date">2025/9/5</span></div>
+<div class="tagline"><span class="tag">次日达</span><span class="tag">满减</span><span class="tag">分期免息</span></div>
+</div><div class="goods-card" data-id="SP100174">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>晨</span></div>
+<h3 class="goods-name"><a href="/item/SP100174/">晨光 经济学读物 套装 经典黑</a></h3>
+<div class="price-line"><span class="price-text">234.17</span><span class="orig-text">¥302.21</span></div>
+<div class="meta"><span class="p-sales">销量 3.7万+</span><span class="p-rating">评分 -</span></div>
+<div class="meta"><span class="p-shop">文具自营</span><span class="p-ship">浙江省杭州市</span></div>
+<div class="meta"><span class="p-cat">图书文具</span><span class="p-date">2025-04-29</span></div>
+<div class="tagline"><span class="tag">满减</span></div>
+</div><div class="goods-card" data-id="SP100175">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>人</span></div>
+<h3 class="goods-name"><a href="/item/SP100175/">人民文学出版社 经济学读物 100页 米白</a></h3>
+<div class="price-line"><span class="price-text">57.57</span><span class="orig-text">¥83.74</span></div>
+<div class="meta"><span class="p-sales">销量 1916</span><span class="p-rating">评分 3.5</span></div>
+<div class="meta"><span class="p-shop">办公用品店</span><span class="p-ship">上海 市辖区</span></div>
+<div class="meta"><span class="p-cat">图书</span><span class="p-date">2025/2/15</span></div>
+<div class="tagline"><span class="tag">次日达</span></div>
+</div><div class="goods-card" data-id="SP100176">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>中</span></div>
+<h3 class="goods-name"><a href="/item/SP100176/">中信出版 经济学读物 套装 单色</a></h3>
+<div class="price-line"><span class="price-text">¥178.48</span><span class="orig-text">¥228.66</span></div>
+<div class="meta"><span class="p-sales">销量 4.7万+</span><span class="p-rating">评分 4.9</span></div>
+<div class="meta"><span class="p-shop">办公用品店</span><span class="p-ship">广东-深圳</span></div>
+<div class="meta"><span class="p-cat">图书文具</span><span class="p-date">2024/3/28</span></div>
+<div class="tagline"><span class="tag">次日达</span><span class="tag">满减</span></div>
+</div><div class="goods-card" data-id="SP100177">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>商</span></div>
+<h3 class="goods-name"><a href="/item/SP100177/">商务印书馆 经济学读物 全2册 单色</a></h3>
+<div class="price-line"><span class="price-text">247.25</span><span class="orig-text"></span></div>
+<div class="meta"><span class="p-sales">销量 2.1万+</span><span class="p-rating">评分 3.8</span></div>
+<div class="meta"><span class="p-shop">办公用品店</span><span class="p-ship">浙江 杭州</span></div>
+<div class="meta"><span class="p-cat">图书文具</span><span class="p-date">2024年11月19日</span></div>
+<div class="tagline"><span class="tag">满减</span><span class="tag">赠运费险</span><span class="tag">以旧换新</span></div>
+</div><div class="goods-card" data-id="SP100178">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>得</span></div>
+<h3 class="goods-name"><a href="/item/SP100178/">得力 硬笔书法字帖 精装版 经典黑</a></h3>
+<div class="price-line"><span class="price-text">232.39</span><span class="orig-text">¥342.66</span></div>
+<div class="meta"><span class="p-sales">销量 -</span><span class="p-rating">评分 4.4</span></div>
+<div class="meta"><span class="p-shop">出版社旗舰店</span><span class="p-ship">广东 广州</span></div>
+<div class="meta"><span class="p-cat">文具图书</span><span class="p-date">2025/4/9</span></div>
+<div class="tagline"><span class="tag">次日达</span><span class="tag">赠运费险</span><span class="tag">以旧换新</span></div>
+</div><div class="goods-card" data-id="SP100179">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>商</span></div>
+<h3 class="goods-name"><a href="/item/SP100179/">商务印书馆 长篇小说 100页 米白</a></h3>
+<div class="price-line"><span class="price-text">207.31</span><span class="orig-text">¥289.53</span></div>
+<div class="meta"><span class="p-sales">销量 773</span><span class="p-rating">评分 3.6</span></div>
+<div class="meta"><span class="p-shop">文具自营</span><span class="p-ship">湖北省武汉市</span></div>
+<div class="meta"><span class="p-cat">文具图书</span><span class="p-date">2024年6月16日</span></div>
+<div class="tagline"><span class="tag">7天无理由</span><span class="tag">次日达</span><span class="tag">分期免息</span></div>
+</div><div class="goods-card" data-id="SP100180">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>得</span></div>
+<h3 class="goods-name"><a href="/item/SP100180/">得力 硬笔书法字帖 平装版 单色</a></h3>
+<div class="price-line"><span class="price-text"></span><span class="orig-text"></span></div>
+<div class="meta"><span class="p-sales">销量 3.7万+</span><span class="p-rating">评分 3.9</span></div>
+<div class="meta"><span class="p-shop">文具自营</span><span class="p-ship">上海-上海</span></div>
+<div class="meta"><span class="p-cat">图书</span><span class="p-date">2025-06-19</span></div>
+<div class="tagline"><span class="tag">以旧换新</span></div>
+</div><div class="goods-card" data-id="SP100243">
+<div class="goods-thumb" style="background:linear-gradient(145deg,#0E7490 0%,#22D3EE 100%)"><span>商</span></div>
+<h3 class="goods-name"><a href="/item/SP100243/">商务印书馆 桌面计算器 100页 米白</a></h3>
+<div class="price-line"><span class="price-text">229.03</span><span class="orig-text">¥343.46</span></div>
+<div class="meta"><span class="p-sales">销量 4.8万+</span><span class="p-rating">评分 5.0</span></div>
+<div class="meta"><span class="p-shop">图书专营店</span><span class="p-ship">山东 青岛</span></div>
+<div class="meta"><span class="p-cat">图书</span><span class="p-date">2024/1/9</span></div>
+<div class="tagline"><span class="tag">包邮</span></div>
+</div></div><div class="pager"><a href="/list/c/%E5%9B%BE%E4%B9%A6%E6%96%87%E5%85%B7/">上一页</a><a href="/list/c/%E5%9B%BE%E4%B9%A6%E6%96%87%E5%85%B7/">1</a><span class="cur">2</span></div></div><footer class="foot">云集优品 · 本站为《大数据采集与预处理》课程教学演示站点，商品、店铺、评价信息均为虚构<br>页面结构与字段命名仅用于采集练习，不构成任何商业用途</footer></body></html>
